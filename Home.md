@@ -1,3 +1,4 @@
 Welcome to the fantasy-WAR wiki!
 
-This page is mostly the instructions and some of the methodology for how to get WAR, which is mostly based on Jeff Henderson's [article].(https://www.fantasypoints.com/nfl/articles/season/2021/fantasy-war-part-1-theory)
+# Methodology
+This page is mostly the instructions and some of the methodology for how to get WAR, which is mostly based on Jeff Henderson's [article](https://www.fantasypoints.com/nfl/articles/season/2021/fantasy-war-part-1-theory). To create the metrics in this program I followed the same methodology, except I used ESPN's projected points instead of start percentage.  This is mostly due to the fact that start percentage does not seem to be saved so it cannot be retrieved retroactively, and projected half-ppr points is a decent proxy for who fantasy players might be starting that week. Altogether the samples 
