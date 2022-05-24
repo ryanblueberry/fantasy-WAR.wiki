@@ -2,9 +2,30 @@ Several functions are written into the code that retrieve some basic dataframes 
 
 First I will discuss how the WAR class is used and what the settings mean. The easiest way to do this is to write out the code fully.
 
-`war_2021_half=WAR(season = 2021,scoring = 0.5, teams = 12, qb = 1, rb = 2, wr = 2, te = 1, flex = 1, k = 1, dst = 1`
+`war_2021_half = WAR(
+season = 2021,scoring = 0.5, teams = 12, qb = 1, rb = 2, wr = 2, te = 1, flex = 1, k = 1, dst = 1)`
 
 The season variable is which season the data is pulled from, and the scoring variable is how many points per reception there are which at this time can only be 0 for standard, 0.5 for half-PPR, or 1 for PPR scoring. The teams variable is how many teams are in the league, and each position variable is how many players at that position are being started per week.  Currently, only the slots above are available but I do plan to add a superflex spot at some point.  
+
+`week = war_2021_half.get_week()`
+
+This function returns the weekly outputs generated from the nflfastR database mostly using cooperdff's [nfl_data_py](https://github.com/cooperdff/nfl_data_py) program to retrieve the data.  This returns a dataframe with weekly data for each player, with columns as follows, ['player_id', 'player_name', 'recent_team', 'season', 'week','season_type', 'fantasy_points', 'fantasy_points_ppr', 'position', 'team', 'fantasy_points_half']. This datafram only includes positions QB, RB, WR, and TE.
+
+`espn_data = war_2021_half.get_espn_data()`
+
+This function returns much of the same data as the get_week() function but this also includes the projected and actual half-PPR points scored according to the ESPN format.  Additionally, this dataframe also includes kickers and defense/special teams, whose scores are based upon ESPN standard fantasy scoring for those positions.
+
+`top_proj = war_2021_half.get_proj(Top = True)`
+`rep_proj = war_2021_half.get_proj(Top = False`
+
+This function returns a dataframe with the top or replacement level starters as projected by ESPN.  If Top is True in this function is will return the top x at each position for each week, with x being the number of teams designated multiplied by the number of starters on each team at that position.  I.e. in a 12 team league that starts 1 QB and 2 RBs there will be the top 12 projected quarterbacks each week and the top 24 projected running backs.  
+
+
+
+
+
+
+
 
 
 
