@@ -8,7 +8,7 @@ The season variable is which season the data is pulled from, and the scoring var
 
 `week = war_2021_half.get_week()`
 
-This function returns the weekly outputs generated from the nflfastR database mostly using cooperdff's [nfl_data_py](https://github.com/cooperdff/nfl_data_py) program to retrieve the data.  This returns a dataframe with weekly data for each player, with columns as follows, ['player_id', 'player_name', 'recent_team', 'season', 'week','season_type', 'fantasy_points', 'fantasy_points_ppr', 'position', 'team', 'fantasy_points_half']. This datafram only includes positions QB, RB, WR, and TE.
+This function returns the weekly outputs generated from the nflfastR database mostly using cooperdff's [nfl_data_py](https://github.com/cooperdff/nfl_data_py) program to retrieve the data.  This returns a dataframe with weekly data for each player, with columns as follows, ['player_id', 'player_name', 'recent_team', 'season', 'week','season_type', 'fantasy_points', 'fantasy_points_ppr', 'position', 'team', 'fantasy_points_half']. This dataframe only includes positions QB, RB, WR, and TE.
 
 `espn_data = war_2021_half.get_espn_data()`
 
